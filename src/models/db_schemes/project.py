@@ -2,8 +2,8 @@ from pydantic import BaseModel ,Field, validator
 from typing import Optional
 from bson.objectid import ObjectId
 
-class project(BaseModel):
-    _id : Optional[ObjectId]
+class Project(BaseModel):
+    id: Optional[ObjectId] = Field(None, alias="_id")
     project_id : str = Field(..., min_length=1)
 
 
@@ -17,4 +17,4 @@ class project(BaseModel):
 
 
     class Config:
-        arbitary_types_allowed = True 
+        arbitrary_types_allowed = True   
