@@ -24,6 +24,9 @@ class ProcessController(BaseController):
             file_id
         )
 
+        if not os.path.exists(file_path):
+            return None
+
         if file_extension == ProcessingEnum.PDF.value:
             return PyMuPDFLoader(file_path)
         if file_extension == ProcessingEnum.TXT.value:
@@ -33,7 +36,10 @@ class ProcessController(BaseController):
 
     def get_file_content(self, file_id : str ) :
         loader = self.get_file_loader(file_id = file_id)
-        return loader.load()
+        if loader:
+            return loader.load()
+
+        return None
 
     def process_file_content(self, file_id :str,file_content :list, 
                               chunk_size = 100 , overlap_size = 20 , ):
