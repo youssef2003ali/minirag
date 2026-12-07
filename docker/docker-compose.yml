@@ -6,6 +6,10 @@ services:
 
     volumes:
       - ./mongodb:/data/db
+
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INIT_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INIT_ROOT_PASSWORD}
     
     ports:
       - 27017:27017
